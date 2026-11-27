@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 
 import '../app_colors.dart';
+import '../models/appliance.dart';
+import '../utils/format.dart';
+import '../widgets/appliance_form.dart';
+import '../widgets/appliance_tile.dart';
 import '../widgets/section_card.dart';
 
 // The only screen of the app.
-// It is a StatefulWidget because later the data on it will change
-// (appliances added/deleted, results calculated).
+// It is a StatefulWidget because the list of appliances changes.
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -14,6 +17,17 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  // No database: the appliances are kept in this list while the app is open.
+  final List<Appliance> _appliances = [];
+
+  void _addAppliance(Appliance appliance) {
+    setState(() => _appliances.add(appliance));
+  }
+
+  void _deleteAppliance(int index) {
+    setState(() => _appliances.removeAt(index));
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -28,7 +42,6 @@ class _HomeScreenState extends State<HomeScreen> {
           ],
         ),
       ),
-      // Align + maxWidth keeps the page phone-sized when it runs in Chrome
       body: Align(
         alignment: Alignment.topCenter,
         child: ConstrainedBox(
@@ -38,15 +51,9 @@ class _HomeScreenState extends State<HomeScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const SectionCard(
-                  title: 'Add appliance',
-                  child: Text('The form will go here.'),
-                ),
+                ApplianceForm(onAdd: _addAppliance),
                 const SizedBox(height: 16),
-                const SectionCard(
-                  title: 'Your appliances',
-                  child: Text('No appliances yet.'),
-                ),
+                _buildApplianceList(),
                 const SizedBox(height: 16),
                 const SectionCard(
                   title: 'Settings',
@@ -79,6 +86,60 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
         ),
+      ),
+    );
+  }
+
+  Widget _buildApplianceList() {
+    double totalWh = 0;
+    for (final appliance in _appliances) {
+      totalWh += appliance.dailyWh;
+    }
+
+    return SectionCard(
+      title: 'Your appliances',
+      trailing: Text(
+        '${_appliances.length} items',
+        style: const TextStyle(color: AppColors.grey),
+      ),
+      child: _appliances.isEmpty
+          ? const Padding(
+        padding: EdgeInsets.symmetric(vertical: 12),
+        child: Text(
+          'No appliances yet. Add one above.',
+          style: TextStyle(color: AppColors.grey),
+        ),
+      )
+          : Column(
+        children: [
+          // shrinkWrap + no scrolling, because the whole page already scrolls
+          ListView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            itemCount: _appliances.length,
+            itemBuilder: (context, index) => ApplianceTile(
+              appliance: _appliances[index],
+              onDelete: () => _deleteAppliance(index),
+            ),
+          ),
+          const Divider(),
+          Row(
+            children: [
+              const Text(
+                'Total per day',
+                style: TextStyle(color: AppColors.grey),
+              ),
+              const Spacer(),
+              Text(
+                formatKwh(totalWh),
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }
