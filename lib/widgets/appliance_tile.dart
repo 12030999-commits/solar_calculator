@@ -14,7 +14,6 @@ class ApplianceTile extends StatelessWidget{
 });
   @override
   Widget build(BuildContext context) {
-    // TODO: implement build
    return ListTile(
      contentPadding: EdgeInsets.zero,
      leading: Container(
