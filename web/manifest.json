@@ -1,6 +1,6 @@
 {
-    "name": "solar_calculator",
-    "short_name": "solar_calculator",
+    "name": "Solar Calculator",
+    "short_name": "Solar Calculator",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

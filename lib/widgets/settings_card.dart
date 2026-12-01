@@ -95,6 +95,11 @@ class SettingsCard extends StatelessWidget {
           const SizedBox(height: 16),
 
           // Panel size + backup days, side by side
+          const Text(
+            'Panel size is written on the panel. 550 W is the common size today',
+                style: TextStyle(fontSize: 12, color: AppColors.grey),
+          ),
+          const SizedBox(height: 10),
           Row(
             children: [
               Expanded(

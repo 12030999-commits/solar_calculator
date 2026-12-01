@@ -1,16 +1,37 @@
-# solar_calculator
+Solar System Calculator
 
-A new Flutter project.
+A one-screen Flutter app that tells you what solar system your home needs, based on the appliances you use.
 
-## Getting Started
+CSCI410 Mobile Application – Project 1 Student: Reibal Breich (12030999) · Instructor: Dr. Bassel Dhaini
 
-This project is a starting point for a Flutter application.
+What it does
+Add your appliances (pick a common one or type your own) with watts, hours per day and quantity.
+Choose the settings: peak sun hours, battery type, system voltage, panel size and backup days.
+Press Calculate to see the daily consumption, number of panels, batteries and inverter size.
 
-A few resources to get you started if this is your first Flutter project:
+The app has no database: the appliances are kept in memory while the app is open.
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+How it calculates
+Result	Formula
+Daily energy (Wh)	sum of watts × hours × quantity
+Panel power (W)	daily Wh ÷ (sun hours × 0.8)
+Number of panels	panel power ÷ panel size, rounded up
+Battery size (Wh)	daily Wh × backup days ÷ usable part (lithium 0.9, lead-acid 0.5)
+Battery Ah	battery Wh ÷ system voltage
+Inverter	total watts × 1.25, rounded up to 1, 2, 3, 5, 8 or 10 kVA
+Project structure
+lib/
+main.dart                    app start and theme
+app_colors.dart              all colors
+models/appliance.dart        appliance data + common appliances
+logic/solar_calculator.dart  all the formulas
+screens/home_screen.dart     the only screen
+utils/format.dart            number formatting
+widgets/                     section card, form, list row, settings, result card
+test/
+solar_calculator_test.dart   checks the formulas
+Run it
+flutter pub get
+flutter run
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Run the tests with flutter test.
