@@ -7,5 +7,5 @@ String formatNumber(double value){
 
 }
 String formatKwh(double wh){
-  return '${(wh /  1000).toStringAsFixed(2)} KWh';
+  return '${(wh /  1000).toStringAsFixed(2)} kWh';
 }
